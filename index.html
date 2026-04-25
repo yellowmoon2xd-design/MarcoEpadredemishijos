@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Sabes cuánto te amo?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #fff, #f8cce0);
+      font-family: 'Brush Script MT', cursive;
+      text-align: center;
+      overflow-y: scroll; 
+    }
+    h1, h2 {
+      color: #b03060;
+      margin-top: 20px;
+    }
+    
+    .franja {
+      background-color: rgba(255,255,255,0.9);
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .franja img {
+      width: 200px; 
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 22px;
+      border: none;
+      border-radius: 12px;
+      background-color: #ff99cc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Comic Sans MS', cursive;
+    }
+    button:hover {
+      background-color: #ff66b2;
+    } 
+    p {
+      font-size: 20px;
+      color: #4a004a;
+      line-height: 1.8;
+      margin: 40px auto;
+      width: 85%;
+      background-color: rgba(255,255,255,0.7);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-family: 'Segoe Script', cursive;
+    }
+    .hearts {
+      font-size: 35px;
+      color: red;
+      margin-top: 20px;
+    }
+    iframe {
+      margin-top: 20px;
+      border-radius: 12px;
+      border: none;
+    }
+    
+    .fresa {
+      position: fixed;
+      top: -50px;
+      width: 30px;
+      height: 30px;
+      background-image: url(R.jfif);
+      background-size: cover;
+      animation: caer 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes caer {
+      0% { transform: translateY(-50px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="franja">
+    <div>
+      <h1>¿Sabes cuánto te amo?</h1>
+      <div id="pregunta">
+        <button id="me">Me</button>
+        <button id="mucho">Mucho</button>
+        <button id="muchisismo">Muchisisismo</button>
+        <button id="niunpoco">Ni un poco</button>
+      </div>
+    </div>
+    <img src="R.jfif" alt="Decoración romántica">
+  </div>
+
+  <div id="pagina2" style="display:none;">
+    <h2>TE AMO MUCHISISISMO ❤️</h2>
+    
+    <a href="https://youtu.be/JV-O4uZvAGs" target="_blank" 
+       style="display:inline-block; padding:15px 25px; background:#ff99cc; color:white; border-radius:10px; text-decoration:none; font-size:20px;">
+       💕 Te la dedico papasote 7u7, dale play :D💕
+    </a>
+
+    <p>
+      A pesar que nos conocemos hace poco, tú me has hecho sentir una conexión que no había sentido nunca, 
+      prometo que el amor que tú me haces sentir será devuelto de la misma forma o con mucha más intensidad.  
+      Compartir el tiempo contigo es lo más lindo de mi día :b, tal vez por el momento no pueda jugar contigo free jsjsjs 
+      pero me encanta compartir el hobbie contigo y estar para ti al menos un rato.  
+      Quiero cuidar tu corazoncito así como tú cuidarás del mío.  
+      Así que sí se puede amor, ya verás que tú y yo tendremos algo bien bonito que si Dios quiere nos dure para toda la vida.  
+      Te quiero mucho, TE AMO MUCHISISISMO de aquí hasta Paraguay, mua mua mua mua -3-.   
+    </p>
+    
+    <div class="hearts">❤️❤️❤️❤️❤️❤️❤️❤️❤️</div> 
+  </div>
+
+  <script>
+    const meBtn = document.getElementById("me");
+    const muchoBtn = document.getElementById("mucho");
+    const muchisismoBtn = document.getElementById("muchisismo");
+    const niunpocoBtn = document.getElementById("niunpoco");
+    const preguntaDiv = document.getElementById("pregunta");
+    const pagina2Div = document.getElementById("pagina2");
+
+    function shrinkButton(btn) {
+      let size = parseFloat(window.getComputedStyle(btn).fontSize);
+      if (size > 5) {
+        btn.style.fontSize = (size - 3) + "px";
+        btn.style.padding = "5px " + (size - 3) + "px";
+      } else {
+        btn.style.display = "none";
+      }
+    }
+
+    meBtn.addEventListener("click", () => shrinkButton(meBtn));
+    niunpocoBtn.addEventListener("click", () => shrinkButton(niunpocoBtn));
+
+    muchoBtn.addEventListener("click", (e) => {
+      e.preventDefault(); 
+    });
+
+    muchisismoBtn.addEventListener("click", () => {
+      preguntaDiv.style.display = "none";
+      pagina2Div.style.display = "block";
+    });
+
+    
+    function crearFresa() {
+      const fresa = document.createElement("div");
+      fresa.classList.add("fresa");
+      fresa.style.left = Math.random() * window.innerWidth + "px";
+      fresa.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(fresa);
+      setTimeout(() => { fresa.remove(); }, 10000);
+    }
+    setInterval(crearFresa, 800);
+  </script>
+</body>
+</html>
